@@ -1,0 +1,9 @@
+gradio
+requests
+python-dotenv
+pillow
+transformers
+openai
+torch
+youtube-search
+numpy
