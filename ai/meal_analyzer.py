@@ -1,5 +1,4 @@
 from llm_client import LLMClient
-from ai.image_analyzer import extract_food_items, get_caption
 from ai.data_processing import DataProcessor
 from PIL import Image
 
@@ -47,17 +46,12 @@ def analyze_meal(meal_description: str, image, age: int, condition: str, goal: s
     except ValueError as e:
         return f"❌ **Data Processing Error**: {e}"
 
-    # Extract food items from processed image
+    # Extract food items from processed image using vision model
     try:
-        items = extract_food_items(processed_image['original_image'])
-        if items:
-            detected = ", ".join(items)
-            image_info = f"Image-detected foods: {detected}"
-            print(f"🖼️ Image Analysis: Detected {len(items)} items: {detected}")
-        else:
-            caption = get_caption(processed_image['original_image'])
-            image_info = f"Image analysis: {caption}"
-            print(f"🖼️ Image Analysis: {caption}")
+        client = LLMClient()
+        image_description = client.ask_with_image("Describe the food items visible in this image. List the main ingredients and dishes.", processed_image['original_image'])
+        image_info = f"Image analysis: {image_description}"
+        print(f"🖼️ Image Analysis: {image_description}")
     except Exception as e:
         print(f"❌ Image analysis error: {str(e)}")
         return f"❌ **Error**: Image analysis failed: {str(e)}"

@@ -1,7 +1,6 @@
 import gradio as gr
 from ai.cooking_advisor import get_recipe_suggestion
 from ai.meal_analyzer import analyze_meal
-from ai.sport_recommender import generate_exercise_plan
 
 def cook_tab(ingredients, condition, age):
     return get_recipe_suggestion(ingredients, condition, int(age) if age else 30)
@@ -9,10 +8,6 @@ def cook_tab(ingredients, condition, age):
 def analyze_tab(meal, image, age, condition, goal):
     return analyze_meal(meal, image, age, condition, goal)
 
-def sport_tab(age, goal, condition):
-    if not age or not goal or not condition:
-        return "⚠️ **Please fill all fields to generate exercise recommendations.**"
-    return generate_exercise_plan(int(age), goal, condition)
 
 with gr.Blocks(title="AI Nutrition Assistant") as demo:
     gr.Markdown("# 🍱 AI Health & Fitness Assistant")
@@ -51,33 +46,6 @@ with gr.Blocks(title="AI Nutrition Assistant") as demo:
         output2 = gr.Markdown()
         btn2 = gr.Button("Analyze Meal", variant="primary")
         btn2.click(fn=analyze_tab, inputs=[meal, image, age, condition, goal], outputs=output2)
-    
-    with gr.Tab("💪 Sport Recommendations"):
-        gr.Markdown("### Get safe and personalized exercise plans with video tutorials")
-        gr.Markdown("Get AI-powered exercise recommendations based on your profile, complete with YouTube tutorials!")
-        
-        with gr.Row():
-            with gr.Column():
-                sport_age = gr.Number(
-                    label="Your Age", 
-                    value=30, 
-                    minimum=1, 
-                    maximum=120
-                )
-                sport_goal = gr.Textbox(
-                    label="Fitness Goal", 
-                    placeholder="e.g., improve flexibility, build muscle, lose weight, reduce back pain",
-                    lines=2
-                )
-                sport_condition = gr.Textbox(
-                    label="Health Condition(s)", 
-                    placeholder="e.g., arthritis, hypertension, knee problems, none",
-                    lines=2
-                )
-        
-        output3 = gr.Markdown()
-        btn3 = gr.Button("Generate Exercise Plan", variant="primary")
-        btn3.click(fn=sport_tab, inputs=[sport_age, sport_goal, sport_condition], outputs=output3)
 
 if __name__ == "__main__":
     demo.launch()
